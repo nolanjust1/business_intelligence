@@ -1,0 +1,134 @@
+---
+title: "Practice Exam"
+author: "Nolan Just"
+date: "2026-10-11"
+output: 
+  html_document:
+    toc: TRUE
+    toc_float: TRUE
+    number_sections: TRUE
+    coad_folding: show
+    code_download: TRUE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+
+# Quesiton 7
+```{r}
+
+robotstxt::paths_allowed(
+  paths = "https://en.wikipedia.org/wiki/Miami_University",
+  domain = "https://en.wikipedia.org/"
+)
+
+
+```
+
+
+# Question 8 
+```{r}
+library(tidyverse)
+
+academic =
+  rvest::read_html("https://miamioh.edu/policy-library/students/undergraduate/academic-regulations/")
+  
+academic |> 
+  rvest::html_elements(".news-lockup__body-link")|>
+  rvest::html_attr("href")->academic_url
+
+
+```
+
+
+# Question 9
+
+```{r}
+
+
+library(tidyverse)
+
+swim =
+  rvest::read_html("https://miamiredhawks.com/sports/swimming-and-diving/roster")
+
+# NAMES
+swim |> rvest::html_elements ("div > a > h3") |>
+  rvest::html_text2() -> swim_names
+
+# LOCATIONS
+swim |>
+  rvest::html_elements(".s-person-card__content__person__location-item") |>
+  rvest::html_text2() -> swim_info
+
+swimnames_df = data.frame(swimnames_df = swim_names [1:52], swim_info )
+
+```
+
+
+# Question 11
+```{r}
+toxic_ips_oct2025 <- read_csv("toxic_ips_oct2025.csv")
+
+# Step 1: Extract the IP addresses
+ip_addresses = toxic_ips_oct2025$IP
+
+# Step 2: Create a function for one IP address
+ip_api = function(x) {
+
+  paste0(
+    "http://ip-api.com/json/", x,
+    "?fields=status,continent,country,countryCode,region,regionName,city,district,zip,lat,lon,timezone,currency,isp,org,as,query"
+  ) |>
+    jsonlite::fromJSON() -> response
+
+  response |> as.data.frame() -> df
+
+  return(df)
+}
+
+# Step 3: Apply the function to all 10 IP addresses
+ip_df = purrr::map_df(
+  .x = ip_addresses,
+  .f = ip_api
+)
+
+# Step 4: Display the results
+ip_df |> tibble::tibble()
+
+# Step 5: Check dimensions
+dim(ip_df)
+
+```
+
+
+# Question 13
+
+```{r}
+
+us_canada = read_csv("ntse_endowment_us_and_canada_2020.csv")
+
+head(us_canada)
+
+```
+
+# Question 14
+
+```{r}
+dplyr::glimpse(us_canada)
+
+us_canada = us_canada |>
+  dplyr::mutate(
+    id = as.factor(id),
+    hbcu_indicator = as.factor(hbcu_indicator),
+    carnegie_category = as.factor(carnegie_category)
+  )
+
+# Step 3: Check your results
+dplyr::glimpse(us_canada)
+
+```
+

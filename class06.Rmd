@@ -14,3 +14,23 @@ output:
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+
+
+# Kahoot
+```{r}
+run = readr::read_csv(
+  "https://isa401-find-your-seat.vercel.app/api/export?section=A&run=13")
+dplyr::glimpse(run)
+
+
+```
+
+
+
+```{r}
+
+
+
+
+```
+

@@ -2,3 +2,8 @@
 /.Rproj.user/9B6C373D
 /.Rproj.user
 .Rhistory
+*.R
+data/scout.db
+data/scout (1).db
+apps/job_scout_chat/job_scout_chat/data/scout.db-wal
+apps/job_scout_chat/job_scout_chat/data/scout.db-shm
